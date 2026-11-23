@@ -1,23 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { Hero, TrustStrip, AboutSection, ServicesSection, TreatmentsSection, WhySection, JourneySection, FacilitiesSection, WellnessSection, StoriesSection, FAQSection, ContactSection, CallToAction } from '@/components/khwaish-sections';
+import { pageHead, business } from '@/lib/khwaish';
 export const Route = createFileRoute("/")({
+  head: () => ({ ...pageHead('Nasha Mukti Kendra & Rehabilitation Centre', 'Khwaish Foundation offers compassionate male-only de-addiction assessment, counselling and rehabilitation support in Ahmedabad. Open 24/7.'), scripts: [{ type: 'application/ld+json', children: JSON.stringify({ '@context': 'https://schema.org', '@type': 'LocalBusiness', name: business.name, telephone: business.phone, email: business.email, foundingDate: '2022', address: { '@type': 'PostalAddress', streetAddress: business.address, addressLocality: 'Ahmedabad', addressRegion: 'Gujarat', postalCode: '382330', addressCountry: 'IN' }, openingHours: 'Mo-Su 00:00-23:59', sameAs: ['https://www.instagram.com/khwaish_foundation_ahmedabad', 'https://www.youtube.com/@khwaishfoundation'] }) }] }),
   component: Index,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+  return <><Hero /><TrustStrip /><AboutSection /><ServicesSection /><TreatmentsSection /><WhySection /><JourneySection /><FacilitiesSection /><WellnessSection /><StoriesSection /><FAQSection /><ContactSection /><CallToAction /></>;
 }
