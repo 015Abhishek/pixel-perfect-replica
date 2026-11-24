@@ -1,24 +1,25 @@
-# Pixel Perfect Replica
+# Khwaish Foundation Ahmedabad
 
-Implement exactly the screenshot and nothing else
-
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/db9d04c1-b66f-4baf-b742-e4de8b2a0f66).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+Compassionate male-only rehabilitation and de-addiction support in Ahmedabad.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+You need Node.js (v18+) and npm:
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
 npm run dev
+```
+
+## Build & Preview
+
+```sh
+npm run build
+npm run preview
+```
+
+## Testing
+
+```sh
+npm run test
 ```
