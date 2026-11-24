@@ -32,22 +32,22 @@
   --radius-lg: 8px;
 }
 :root {
-  --background: oklch(0.978 0.005 115);
-  --foreground: oklch(0.272 0.018 150);
-  --primary: oklch(0.429 0.067 161);
+  --background: oklch(0.984 0.003 250);
+  --foreground: oklch(0.29 0.025 250);
+  --primary: oklch(0.45 0.132 251);
   --primary-foreground: oklch(1 0 0);
-  --forest: oklch(0.329 0.047 165);
-  --sage: oklch(0.774 0.034 145);
-  --secondary: oklch(0.936 0.018 145);
-  --muted: oklch(0.954 0.009 130);
-  --muted-foreground: oklch(0.542 0.017 150);
+  --forest: oklch(0.36 0.092 251);
+  --sage: oklch(0.84 0.031 248);
+  --secondary: oklch(0.95 0.016 245);
+  --muted: oklch(0.966 0.006 250);
+  --muted-foreground: oklch(0.52 0.022 250);
   --card: oklch(1 0 0);
-  --accent: oklch(0.942 0.019 145);
-  --warm: oklch(0.799 0.071 80);
-  --border: oklch(0.899 0.012 140);
-  --destructive: oklch(0.52 0.16 25);
-  --shadow-soft: 0 12px 36px oklch(0.329 0.047 165 / 0.09);
-  --shadow-float: 0 10px 30px oklch(0.329 0.047 165 / 0.14);
+  --accent: oklch(0.959 0.025 70);
+  --warm: oklch(0.71 0.17 58);
+  --destructive: oklch(0.58 0.22 25);
+  --border: oklch(0.904 0.012 245);
+  --shadow-soft: 0 12px 36px oklch(0.36 0.092 251 / 0.09);
+  --shadow-float: 0 10px 30px oklch(0.36 0.092 251 / 0.14);
 }
 * {
   border-color: var(--border);
@@ -123,6 +123,13 @@ textarea {
   color: var(--forest);
   flex-shrink: 0;
 }
+.brand-logo {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
 .brand-mark {
   width: 44px;
   height: 44px;
@@ -137,7 +144,7 @@ textarea {
 }
 .brand-name {
   font-family: var(--font-display);
-  font-size: 24px;
+  font-size: 18px;
   font-weight: 800;
   line-height: 1.15;
 }
@@ -1177,11 +1184,11 @@ textarea {
     display: none;
   }
   .brand-name {
-    font-size: 21px;
+    font-size: 15px;
   }
-  .brand-mark {
-    width: 38px;
-    height: 38px;
+  .brand-logo {
+    width: 48px;
+    height: 48px;
   }
   .brand-subtitle {
     font-size: 8px;

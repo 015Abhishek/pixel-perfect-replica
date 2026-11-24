@@ -1,7 +1,6 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { useState } from "react";
 import {
-  Leaf,
   Phone,
   Menu,
   X,
@@ -14,6 +13,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { business, disclaimer, services } from "@/lib/khwaish";
+import logo from "@/assets/khwaish-logo.png.asset.json";
 export const nav = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About Us" },
@@ -26,14 +26,12 @@ export const nav = [
 function Brand() {
   return (
     <Link to="/" className="brand">
-      <span className="brand-mark">
-        <Leaf strokeWidth={1.5} />
-      </span>
+      <img className="brand-logo" src={logo.url} alt="Khwaish Foundation official logo" width={64} height={64} />
       <div>
         <div className="brand-name">
-          khwaish<span className="text-warm">.</span>
+          Khwaish Foundation
         </div>
-        <div className="brand-subtitle">FOUNDATION · NASHA MUKTI KENDRA</div>
+        <div className="brand-subtitle">NASHA MUKTI KENDRA</div>
       </div>
     </Link>
   );
