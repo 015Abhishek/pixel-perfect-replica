@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { enquirySchema } from "./khwaish";
 
 export const submitEnquiry = createServerFn({ method: "POST" })
-  .inputValidator((input: unknown) => enquirySchema.parse(input))
+  .validator((input: unknown) => enquirySchema.parse(input))
   .handler(async ({ data }) => {
     // Public intake: schema/honeypot validation above and atomic database rate limiting.
     // No visitor can read requests; privileged access is limited to this insert.

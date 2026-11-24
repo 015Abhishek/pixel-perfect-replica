@@ -36,28 +36,270 @@ export const enquirySchema = z.object({
 export const services = [
   {
     title: "De-Addiction Assessment",
+    slug: "de-addiction-assessment",
+    tagline: "Comprehensive diagnostic intake and clinical evaluation",
     text: "An initial assessment to understand addiction-related concerns and identify appropriate next steps for professional support.",
     icon: "assessment",
+    image: "/services/assessment.jpg",
+    overview:
+      "The De-Addiction Assessment at Khwaish Foundation is a confidential, thorough evaluation designed to understand an individual's unique physical, psychological, and behavioral relationship with substance use. Our experienced clinical counselors examine substance history, withdrawal risks, and co-occurring mental health conditions to develop a tailored, evidence-informed care roadmap.",
+    highlights: [
+      "Confidential 1-on-1 diagnostic consultation",
+      "Evaluation of substance use history and dependence severity",
+      "Identification of withdrawal risks and physical health vitals",
+      "Tailored, compassionate recovery recommendations",
+    ],
+    whoIsItFor:
+      "Individuals experiencing dependency on alcohol, drugs, or tobacco, as well as family members seeking an objective, professional understanding of their loved one's condition.",
+    process: [
+      {
+        step: "01",
+        title: "Initial Consultation",
+        detail: "A private, compassionate conversation discussing personal history and specific challenges.",
+      },
+      {
+        step: "02",
+        title: "Clinical Evaluation",
+        detail: "Assessment of physical health, vitals, substance patterns, and behavioral impacts.",
+      },
+      {
+        step: "03",
+        title: "Psychological Screening",
+        detail: "Screening for co-occurring anxiety, depression, stress, or emotional triggers.",
+      },
+      {
+        step: "04",
+        title: "Personalized Roadmap",
+        detail: "A clear, actionable plan recommending appropriate inpatient rehabilitation or counselling steps.",
+      },
+    ],
+    benefits: [
+      "Clear understanding of recovery needs without judgment",
+      "Safe, male-only residential facility environment",
+      "Multilingual counselors fluent in Gujarati, Hindi, and English",
+      "Direct pathway into monitored de-addiction programs",
+    ],
   },
   {
     title: "General Psychiatry",
+    slug: "general-psychiatry",
+    tagline: "Mental health evaluation and dual-diagnosis psychiatric support",
     text: "Psychiatric consultation and mental health support, as appropriate to individual needs.",
     icon: "brain",
+    image: "/services/psychiatry.jpg",
+    overview:
+      "Addiction and mental health are frequently interconnected. Our General Psychiatry service addresses underlying emotional and psychiatric conditions such as mood disorders, severe anxiety, depression, and trauma. By treating both the chemical dependence and the mental health foundation simultaneously, individuals achieve higher rates of sustained long-term sobriety.",
+    highlights: [
+      "Psychiatric evaluation by experienced clinicians",
+      "Dual-diagnosis care for concurrent mental health challenges",
+      "Safe, structured clinical stabilization protocols",
+      "Ongoing psychological monitoring and therapeutic adjustments",
+    ],
+    whoIsItFor:
+      "Patients struggling with co-occurring mental health challenges like depression, severe anxiety, mood instability, sleep disorders, or emotional trauma alongside addiction.",
+    process: [
+      {
+        step: "01",
+        title: "Psychiatric Intake",
+        detail: "In-depth review of emotional symptoms, thought patterns, and psychiatric history.",
+      },
+      {
+        step: "02",
+        title: "Dual Diagnosis Review",
+        detail: "Pinpointing how emotional distress triggers or amplifies addictive cravings.",
+      },
+      {
+        step: "03",
+        title: "Therapeutic Plan",
+        detail: "Coordinating clinical therapy, stress reduction, and structured behavioral guidance.",
+      },
+      {
+        step: "04",
+        title: "Continuous Monitoring",
+        detail: "Regular check-ins to monitor cognitive progress and emotional balance throughout rehab.",
+      },
+    ],
+    benefits: [
+      "Holistic focus on mental and emotional well-being",
+      "Reduced risk of relapse caused by untreated depression or anxiety",
+      "Supportive clinical oversight throughout recovery",
+      "Compassionate care adhering to medical ethics",
+    ],
   },
   {
     title: "Drug Abuse Counselling",
+    slug: "drug-abuse-counselling",
+    tagline: "Empathetic one-on-one substance recovery and relapse prevention",
     text: "Supportive conversations to understand substance-related challenges and work towards healthier choices.",
     icon: "chat",
+    image: "/services/drug-abuse-counselling.jpg",
+    overview:
+      "Drug Abuse Counselling at Khwaish Foundation provides a safe, non-judgmental space where patients can explore the root psychological drivers of chemical dependency. Our counselors work closely with male residents to develop self-awareness, dismantle addictive triggers, manage intense cravings, and rebuild healthy decision-making skills.",
+    highlights: [
+      "Empathetic one-on-one individual therapy sessions",
+      "Specialized protocols for opioids, cannabis, and pharmaceuticals",
+      "Identification of environmental and psychological triggers",
+      "Structured relapse prevention strategies and coping mechanisms",
+    ],
+    whoIsItFor:
+      "Individuals battling dependence on narcotic drugs, prescription medications, or illegal substances seeking dedicated guidance to reclaim their life.",
+    process: [
+      {
+        step: "01",
+        title: "Building Trust",
+        detail: "Establishing a confidential, empathetic rapport between the patient and their counselor.",
+      },
+      {
+        step: "02",
+        title: "Uncovering Triggers",
+        detail: "Identifying internal emotions and external environments that provoke substance use.",
+      },
+      {
+        step: "03",
+        title: "Coping Skill Development",
+        detail: "Teaching practical psychological techniques to defuse cravings and handle stress.",
+      },
+      {
+        step: "04",
+        title: "Relapse Defense Plan",
+        detail: "Formulating a resilient personal strategy for enduring sobriety post-rehab.",
+      },
+    ],
+    benefits: [
+      "Deep emotional healing from guilt, shame, and isolation",
+      "Restoration of self-esteem and personal accountability",
+      "Practical psychological tools tested in real recovery",
+      "24/7 on-campus counselor availability in Ahmedabad",
+    ],
   },
   {
     title: "Behavioral Counselling",
+    slug: "behavioral-counselling",
+    tagline: "Cognitive habit modification and constructive lifestyle restructuring",
     text: "Understand behavioral patterns, develop healthier habits and make positive lifestyle changes.",
     icon: "heart",
+    image: "/services/behavioral-counselling.jpg",
+    overview:
+      "Addiction is deeply intertwined with habitual routines, peer pressures, and automatic response patterns. Our Behavioral Counselling program utilizes evidence-based behavioral therapies to help residents recognize self-defeating actions and replace them with constructive, empowering habits that foster a dignified, productive life.",
+    highlights: [
+      "Cognitive Behavioral Therapy (CBT) and habit transformation",
+      "Constructive daily routine structuring and accountability",
+      "Anger management, emotional regulation, and communication skills",
+      "Family relationship rebuilding and social reintegration",
+    ],
+    whoIsItFor:
+      "Individuals experiencing impulsive behaviors, relationship difficulties, anger outbursts, or difficulty sustaining positive routines following substance abuse.",
+    process: [
+      {
+        step: "01",
+        title: "Pattern Recognition",
+        detail: "Mapping out automatic behavioral reflexes, avoidance patterns, and destructive habits.",
+      },
+      {
+        step: "02",
+        title: "Cognitive Reframing",
+        detail: "Learning how thoughts directly dictate emotional responses and actions.",
+      },
+      {
+        step: "03",
+        title: "Habit Transformation",
+        detail: "Replacing idle time and addictive rituals with exercise, mindfulness, and productive tasks.",
+      },
+      {
+        step: "04",
+        title: "Behavioral Integration",
+        detail: "Practicing respectful communication, discipline, and emotional balance daily.",
+      },
+    ],
+    benefits: [
+      "Rewiring unhealthy behavioral cycles for lasting change",
+      "Improved family dynamics and communication",
+      "Enhanced emotional stability and resilience",
+      "Active participation in campus community life",
+    ],
   },
   {
     title: "Blood Pressure Check-Up",
+    slug: "blood-pressure-checkup",
+    tagline: "Routine physiological monitoring and vitals assessment",
     text: "Basic blood pressure monitoring as part of a general health assessment.",
     icon: "activity",
+    image: "/services/health-checkup.jpg",
+    overview:
+      "Prolonged substance abuse exerts tremendous strain on the cardiovascular and nervous systems. At Khwaish Foundation, regular blood pressure and physiological monitoring are integral components of our holistic care model, ensuring that patients maintain vital stability and physical comfort throughout their recovery journey.",
+    highlights: [
+      "Regular blood pressure and vital signs monitoring",
+      "Cardiovascular observation during initial detox and stabilization",
+      "Identification of hypertension or physiological stress markers",
+      "Coordination with healthcare practitioners for comprehensive care",
+    ],
+    whoIsItFor:
+      "Every admitted resident, particularly those navigating the physiological impacts of withdrawal, detox, or chronic substance dependency.",
+    process: [
+      {
+        step: "01",
+        title: "Baseline Recording",
+        detail: "Recording admission vital signs including resting BP, pulse, and oxygen saturation.",
+      },
+      {
+        step: "02",
+        title: "Daily Observation",
+        detail: "Scheduled vital tracking during morning and evening wellness routines.",
+      },
+      {
+        step: "03",
+        title: "Dietary Synergy",
+        detail: "Aligning nutritional meal plans to maintain optimal blood pressure and hydration.",
+      },
+      {
+        step: "04",
+        title: "Health Log Maintenance",
+        detail: "Documenting vitals progress for review by attending healthcare personnel.",
+      },
+    ],
+    benefits: [
+      "Early detection of physiological stress or withdrawal strain",
+      "Enhanced physical safety and peace of mind for families",
+      "Supportive foundation for engaging in yoga and daily exercise",
+      "Holistic attention to the body alongside the mind",
+    ],
+  },
+];
+
+export function getServiceBySlug(slug: string) {
+  return services.find((s) => s.slug === slug);
+}
+
+export const facilityItems = [
+  {
+    title: "Residential Accommodation",
+    description: "Comfortable, clean, and organized living quarters designed for restful healing.",
+    image: "/facilities/rooms.jpg",
+  },
+  {
+    title: "Medical Consultation Room",
+    description: "Private clinical examination space for doctor visits and vital health monitoring.",
+    image: "/facilities/consultation.jpg",
+  },
+  {
+    title: "Lush Outdoor Garden",
+    description: "Open green courtyard and tranquil walking paths for fresh air and reflection.",
+    image: "/facilities/garden.jpg",
+  },
+  {
+    title: "Yoga & Meditation Hall",
+    description: "Dedicated serene hall for morning pranayama, mindfulness, and physical wellness.",
+    image: "/facilities/yoga.jpg",
+  },
+  {
+    title: "Clean Dining & Nutrition",
+    description: "Hygienic community dining hall serving wholesome, freshly prepared vegetarian meals.",
+    image: "/facilities/dining.jpg",
+  },
+  {
+    title: "Recreation & Activity Area",
+    description: "Indoor games, reading, and group activity space fostering positive peer camaraderie.",
+    image: "/facilities/recreation.jpg",
   },
 ];
 export const treatments = [
@@ -66,18 +308,21 @@ export const treatments = [
     text: "Personalized support to overcome tobacco dependence and build healthier everyday habits.",
     tag: "A key area of care",
     icon: "tobacco",
+    image: "/treatments/tobacco.jpg",
   },
   {
     title: "Alcohol De-Addiction",
     text: "Supportive rehabilitation and counselling for individuals struggling with alcohol dependence.",
     tag: "Support without judgement",
     icon: "alcohol",
+    image: "/treatments/alcohol.jpg",
   },
   {
     title: "Addiction Psychiatry",
     text: "Psychiatric assessment and professional mental health support related to addiction concerns.",
     tag: "Individual-focused support",
     icon: "brain",
+    image: "/treatments/psychiatry.jpg",
   },
 ];
 export const journey = [

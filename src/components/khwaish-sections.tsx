@@ -38,6 +38,7 @@ import {
   business,
   services,
   treatments,
+  facilityItems,
   journey,
   faqs,
   enquirySchema,
@@ -80,10 +81,6 @@ export function PageIntro({ label, title, text }: { label: string; title: string
         <div className="eyebrow">{label}</div>
         <h1>{title}</h1>
         <p>{text}</p>
-        <div className="male-notice">
-          <ShieldCheck size={13} />
-          Rehabilitation services for male patients only.
-        </div>
       </div>
     </section>
   );
@@ -93,7 +90,6 @@ export function Hero() {
     <section className="hero">
       <div className="site-container hero-grid">
         <div className="hero-copy">
-          <div className="eyebrow">Khwaish Foundation · Est. 2022</div>
           <h1>
             Every New Beginning
             <br className="hidden lg:block" /> Starts With a Step
@@ -133,10 +129,6 @@ export function Hero() {
               English, Hindi & Gujarati
             </span>
           </div>
-          <div className="male-notice">
-            <Users size={13} />
-            Rehabilitation services for male patients only.
-          </div>
         </div>
         <div className="hero-photo">
           <img
@@ -144,19 +136,6 @@ export function Hero() {
             alt="A supportive conversation in a bright counselling setting"
             fetchPriority="high"
           />
-          <div className="photo-pill">
-            <span className="size-1.5 rounded-full bg-primary" />A safe space. A fresh start.
-          </div>
-          <div className="recovery-note">
-            <HeartHandshake />
-            <div>
-              <small>YOU DON’T HAVE TO DO THIS ALONE</small>
-              <strong>Your journey towards recovery starts here.</strong>
-            </div>
-          </div>
-          <div className="photo-caption">
-            Representative counselling image · Not a photograph of our centre
-          </div>
         </div>
       </div>
     </section>
@@ -192,16 +171,13 @@ export function AboutSection({ full = false }: { full?: boolean }) {
       <div className="site-container split-section">
         <div className="about-visual">
           <img
-            src={photo.url}
-            alt="Representative one-to-one counselling conversation"
+            src="/about-recovery.jpg"
+            alt="Supportive clinical consultation at Khwaish Foundation Ahmedabad"
             loading="lazy"
           />
           <div className="established-tag">
             <strong>2022</strong>
             <span>Our commitment to a new beginning</span>
-          </div>
-          <div className="photo-caption">
-            Representative image · Actual centre photos coming soon
           </div>
         </div>
         <div>
@@ -280,18 +256,40 @@ export function ServicesSection() {
         </div>
         <div className="service-grid">
           {services.map((s) => {
-            const Icon = icons[s.icon as keyof typeof icons];
+            const Icon = icons[s.icon as keyof typeof icons] || ShieldCheck;
             return (
               <article className="service-card" key={s.title}>
-                <div className="card-icon">
-                  <Icon />
-                </div>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-                <Link className="text-link" to="/services">
-                  Learn More
-                  <ArrowUpRight />
+                <Link
+                  to="/services/$serviceSlug"
+                  params={{ serviceSlug: s.slug }}
+                  className="service-card-media"
+                  aria-label={`Explore ${s.title}`}
+                >
+                  <img src={s.image} alt={s.title} loading="lazy" />
                 </Link>
+                <div className="service-card-content">
+                  <div className="card-icon">
+                    <Icon />
+                  </div>
+                  <h3>
+                    <Link
+                      to="/services/$serviceSlug"
+                      params={{ serviceSlug: s.slug }}
+                      className="service-title-link"
+                    >
+                      {s.title}
+                    </Link>
+                  </h3>
+                  <p>{s.text}</p>
+                  <Link
+                    className="text-link service-card-link"
+                    to="/services/$serviceSlug"
+                    params={{ serviceSlug: s.slug }}
+                  >
+                    View Details & Process
+                    <ArrowUpRight />
+                  </Link>
+                </div>
               </article>
             );
           })}
@@ -311,10 +309,6 @@ export function ServicesSection() {
             </Button>
           </div>
         </div>
-        <p className="section-note">
-          Services are subject to assessment and current availability. Rehabilitation is for male
-          patients only.
-        </p>
       </div>
     </section>
   );
@@ -331,12 +325,15 @@ export function TreatmentsSection() {
         />
         <div className="treatment-grid">
           {treatments.map((t) => {
-            const Icon = icons[t.icon as keyof typeof icons];
+            const Icon = icons[t.icon as keyof typeof icons] || ShieldCheck;
             return (
               <article className="treatment-card" key={t.title}>
                 <div className="treatment-illustration">
-                  <Icon />
-                  <Leaf />
+                  <img src={t.image} alt={t.title} className="treatment-bg-img" loading="lazy" />
+                  <div className="treatment-illustration-overlay" />
+                  <div className="treatment-icon-badge">
+                    <Icon />
+                  </div>
                 </div>
                 <div className="treatment-body">
                   <small>{t.tag}</small>
@@ -351,10 +348,6 @@ export function TreatmentsSection() {
             );
           })}
         </div>
-        <p className="section-note">
-          Treatment decisions are made with qualified healthcare professionals. Recovery experiences
-          and outcomes vary.
-        </p>
       </div>
     </section>
   );
@@ -431,37 +424,30 @@ export function JourneySection() {
             </div>
           ))}
         </div>
-        <p className="section-note text-center">
-          Every recovery journey is unique. Steps and timing are adapted to individual needs.
-        </p>
       </div>
     </section>
   );
 }
 export function FacilitiesSection() {
-  const categories = [
-    "Rehabilitation Environment",
-    "Counselling Spaces",
-    "Common Areas",
-    "Yoga & Wellness",
-    "Food & Dining",
-    "Daily Activities",
-  ];
   return (
     <section className="section section-white">
       <div className="site-container">
         <SectionHeading
           eyebrow="Facilities & environment"
           title="A Supportive Environment for Positive Change."
-          text="A closer look at our centre will be shared here once genuine, approved photographs are available."
+          text="A clean, structured residential atmosphere located in Ahmedabad, Gujarat, designed for recovery, reflection, and physical well-being."
         />
         <div className="facility-grid">
-          {categories.map((c) => (
-            <div className="facility-placeholder" key={c}>
-              <ImageIcon />
-              <strong>{c}</strong>
-              <small>Centre photograph coming soon</small>
-            </div>
+          {facilityItems.map((f) => (
+            <article className="facility-card" key={f.title}>
+              <div className="facility-media">
+                <img src={f.image} alt={f.title} loading="lazy" />
+              </div>
+              <div className="facility-body">
+                <h3>{f.title}</h3>
+                <p>{f.description}</p>
+              </div>
+            </article>
           ))}
         </div>
         <div className="mt-7">
@@ -737,10 +723,14 @@ export function ContactSection() {
             </div>
           </div>
           <div className="contact-socials">
-            <Button variant="calm" asChild>
-              <a href="https://wa.me/919825634567" target="_blank" rel="noreferrer">
+            <Button variant="ghost" size="icon" asChild>
+              <a
+                href="https://wa.me/919825634567"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="WhatsApp"
+              >
                 <MessageCircle />
-                WhatsApp
               </a>
             </Button>
             <Button variant="ghost" size="icon" asChild>

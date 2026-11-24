@@ -26,7 +26,9 @@ export const nav = [
 function Brand() {
   return (
     <Link to="/" className="brand">
-      <img className="brand-logo" src={logo.url} alt="Khwaish Foundation official logo" width={64} height={64} />
+      <div className="brand-logo-wrap">
+        <img className="brand-logo" src={logo.url} alt="Khwaish Foundation official logo" width={52} height={52} />
+      </div>
       <div>
         <div className="brand-name">
           Khwaish Foundation
@@ -47,8 +49,9 @@ export function SiteHeader() {
             <MapPin size={12} />A new beginning, here in Ahmedabad.
           </span>
           <span>
+            <span className="live-dot" />
             <Clock3 size={12} />
-            24/7 Available<span className="mx-2">|</span>
+            24/7 Available<span className="mx-2 opacity-40">|</span>
             <a href="tel:+919825634567">
               <Phone size={11} />
               {business.phone}
@@ -143,12 +146,12 @@ export function SiteFooter() {
                   <Youtube size={18} />
                 </a>
                 <a
-                  href="https://www.youtube.com/@khwahishfoundation4098"
-                  aria-label="Khwaish alternate YouTube channel"
+                  href="https://wa.me/919825634567"
+                  aria-label="Khwaish on WhatsApp"
                   target="_blank"
                   rel="noreferrer"
                 >
-                  <Youtube size={18} />
+                  <MessageCircle size={18} />
                 </a>
               </div>
             </div>
@@ -210,10 +213,6 @@ export function SiteFooter() {
           <MessageCircle />
         </a>
       </Button>
-      <a className="mobile-call" href="tel:+919825634567">
-        <Phone />
-        Call for Support · Available 24/7
-      </a>
     </>
   );
 }
