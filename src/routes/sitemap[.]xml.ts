@@ -15,7 +15,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           "/services/blood-pressure-checkup",
           "/treatments",
           "/facilities",
-          "/recovery-journey",
+          "/blogs",
           "/contact",
           "/privacy",
           "/terms",

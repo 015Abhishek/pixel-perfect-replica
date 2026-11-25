@@ -2,11 +2,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import {
   PageIntro,
   AboutSection,
+  DoctorSection,
+  CareStandardsSection,
   WhySection,
   WellnessSection,
   CallToAction,
 } from "@/components/khwaish-sections";
 import { pageHead } from "@/lib/khwaish";
+
 export const Route = createFileRoute("/about")({
   head: () =>
     pageHead(
@@ -15,6 +18,7 @@ export const Route = createFileRoute("/about")({
     ),
   component: Page,
 });
+
 function Page() {
   return (
     <>
@@ -26,6 +30,8 @@ function Page() {
         }
       />
       <AboutSection full />
+      <DoctorSection />
+      <CareStandardsSection />
       <WhySection />
       <WellnessSection />
       <CallToAction />

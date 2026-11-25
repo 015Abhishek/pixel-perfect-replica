@@ -2,30 +2,40 @@ import { createFileRoute } from "@tanstack/react-router";
 import {
   PageIntro,
   TreatmentsSection,
-  JourneySection,
+  TreatmentProgramsGridSection,
+  TreatmentProcessSection,
+  TherapyModalitiesSection,
+  MaleOnlyAdvantageSection,
+  TreatmentFAQSection,
   CallToAction,
 } from "@/components/khwaish-sections";
 import { pageHead } from "@/lib/khwaish";
+
 export const Route = createFileRoute("/treatments")({
   head: () =>
     pageHead(
-      "Treatments",
-      "Explore tobacco and alcohol de-addiction support and addiction psychiatry for male patients at Khwaish Foundation.",
+      "Treatments & Clinical Care",
+      "Explore comprehensive de-addiction and rehabilitation treatments at Khwaish Foundation Ahmedabad. Medically supervised detox, addiction psychiatry, alcohol and drug recovery.",
     ),
   component: Page,
 });
+
 function Page() {
   return (
     <>
       <PageIntro
-        label={"Treatments"}
+        label={"Treatments & Clinical Programs"}
         title={"Support That Starts With Understanding."}
         text={
-          "Explore tobacco and alcohol de-addiction support and addiction psychiatry for male patients at Khwaish Foundation."
+          "A compassionate, medically guided rehabilitation approach recognizing the individual behind every journey. Safe, structured care designed exclusively for male patients in Ahmedabad."
         }
       />
       <TreatmentsSection />
-      <JourneySection />
+      <TreatmentProgramsGridSection />
+      <TreatmentProcessSection />
+      <TherapyModalitiesSection />
+      <MaleOnlyAdvantageSection />
+      <TreatmentFAQSection />
       <CallToAction />
     </>
   );

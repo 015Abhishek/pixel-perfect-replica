@@ -1,6 +1,0 @@
-CREATE TABLE public.callback_requests (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), created_at timestamptz NOT NULL DEFAULT now(), full_name text NOT NULL, phone text NOT NULL, language text NOT NULL, support text NOT NULL, message text NOT NULL DEFAULT '', consent boolean NOT NULL);
-GRANT ALL ON public.callback_requests TO service_role;
-ALTER TABLE public.callback_requests ENABLE ROW LEVEL SECURITY;
-CREATE INDEX callback_requests_phone_created_idx ON public.callback_requests(phone, created_at);
-CREATE FUNCTION public.limit_callback_requests() RETURNS trigger LANGUAGE plpgsql SET search_path = public AS $$ BEGIN PERFORM pg_advisory_xact_lock(hashtext(NEW.phone)); IF EXISTS (SELECT 1 FROM public.callback_requests WHERE phone = NEW.phone AND created_at > now() - interval '5 minutes') THEN RAISE EXCEPTION 'Please wait five minutes before submitting another request.'; END IF; RETURN NEW; END; $$;
-CREATE TRIGGER limit_callback_requests BEFORE INSERT ON public.callback_requests FOR EACH ROW EXECUTE FUNCTION public.limit_callback_requests();

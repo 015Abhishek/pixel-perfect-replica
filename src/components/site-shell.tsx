@@ -12,6 +12,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { business, disclaimer, services } from "@/lib/khwaish";
 import logo from "@/assets/khwaish-logo.png.asset.json";
 export const nav = [
@@ -20,14 +21,14 @@ export const nav = [
   { to: "/services", label: "Our Services" },
   { to: "/treatments", label: "Treatments" },
   { to: "/facilities", label: "Facilities" },
-  { to: "/recovery-journey", label: "Recovery Journey" },
+  { to: "/blogs", label: "Blogs" },
   { to: "/contact", label: "Contact" },
 ] as const;
 function Brand() {
   return (
     <Link to="/" className="brand">
       <div className="brand-logo-wrap">
-        <img className="brand-logo" src={logo.url} alt="Khwaish Foundation official logo" width={52} height={52} />
+        <img className="brand-logo" src={logo.url} alt="Khwaish Foundation official logo" width={64} height={64} />
       </div>
       <div>
         <div className="brand-name">
@@ -151,7 +152,7 @@ export function SiteFooter() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  <MessageCircle size={18} />
+                  <WhatsAppIcon size={18} />
                 </a>
               </div>
             </div>
@@ -210,7 +211,7 @@ export function SiteFooter() {
           rel="noreferrer"
           aria-label="Contact Khwaish on WhatsApp"
         >
-          <MessageCircle />
+          <WhatsAppIcon size={24} />
         </a>
       </Button>
     </>

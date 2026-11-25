@@ -13,8 +13,8 @@ function Page() {
         <h1 className="font-display text-4xl font-semibold">Privacy Policy</h1>
         <h2>Your enquiry information</h2>
         <p>
-          When you submit a callback request, we securely store your name, phone number, preferred
-          language, support category, message and consent. These details are used to respond to your
+          When you submit a callback request, we securely store your name, phone number, email
+          address, support category, message and consent. These details are used to respond to your
           enquiry about Khwaish Foundation services.
         </p>
         <h2>Sensitive information</h2>

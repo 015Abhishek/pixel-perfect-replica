@@ -13,9 +13,12 @@ import {
   HeartHandshake,
   MessageCircle,
   HelpCircle,
+  Accessibility,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { CallToAction, FAQSection, icons } from "@/components/khwaish-sections";
+import { WhatsAppIcon } from "@/components/whatsapp-icon";
+import { CallToAction, FAQSection } from "@/components/khwaish-sections";
+import { icons } from "@/lib/khwaish-icons";
 import { business, getServiceBySlug, services, pageHead } from "@/lib/khwaish";
 
 export const Route = createFileRoute("/services/$serviceSlug")({
@@ -102,9 +105,6 @@ function ServiceDetailPage() {
                 className="service-featured-image"
                 loading="eager"
               />
-              <div className="service-image-caption">
-                Professional clinical environment at Khwaish Foundation Ahmedabad
-              </div>
             </div>
 
             {/* In-Depth Overview */}
@@ -179,12 +179,39 @@ function ServiceDetailPage() {
               </div>
             </section>
 
+            {/* Other Clinical Services exploration block */}
+            <section className="service-other-links-section">
+              <h3 className="service-block-heading">Other Rehabilitation &amp; Support Services</h3>
+              <div className="service-other-links-grid">
+                {otherServices.map((s) => {
+                  const SIcon = icons[s.icon as keyof typeof icons] || ShieldCheck;
+                  return (
+                    <Link
+                      key={s.slug}
+                      to="/services/$serviceSlug"
+                      params={{ serviceSlug: s.slug }}
+                      className="service-other-link-card"
+                    >
+                      <div className="other-service-icon">
+                        <SIcon size={18} />
+                      </div>
+                      <div className="other-service-info">
+                        <strong>{s.title}</strong>
+                        <small>{s.tagline}</small>
+                      </div>
+                      <ArrowRight size={16} className="other-service-arrow" />
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
+
             {/* Back link */}
             <div className="service-back-row">
               <Button variant="calm" asChild>
                 <Link to="/services">
                   <ArrowLeft size={16} />
-                  View All Services
+                  Back
                 </Link>
               </Button>
             </div>
@@ -197,10 +224,6 @@ function ServiceDetailPage() {
               <div className="sidebar-card helpline-card">
                 <span className="card-badge">24/7 Direct Help</span>
                 <h3>Need Immediate Guidance?</h3>
-                <p>
-                  Speak with our compassionate counselors right now. All conversations are strictly
-                  confidential.
-                </p>
 
                 <div className="sidebar-contact-actions">
                   <a href={`tel:${business.phone.replace(/\s+/g, "")}`} className="sidebar-call-btn">
@@ -214,15 +237,11 @@ function ServiceDetailPage() {
                     rel="noopener noreferrer"
                     className="sidebar-whatsapp-btn"
                   >
-                    <MessageCircle size={18} />
+                    <WhatsAppIcon size={18} />
                     <span>Chat on WhatsApp</span>
                   </a>
                 </div>
 
-                <div className="sidebar-call-subtext">
-                  Available 24 hours a day, 7 days a week. Multilingual support in Gujarati, Hindi &
-                  English.
-                </div>
               </div>
 
               {/* Fast Facts Card */}
@@ -257,41 +276,15 @@ function ServiceDetailPage() {
                       <span>Naroda-Dehgam Rd, Ahmedabad</span>
                     </div>
                   </li>
+                  <li>
+                    <Accessibility size={16} />
+                    <div>
+                      <strong>Accessibility &amp; Parking</strong>
+                      <span>Wheelchair accessible · Free parking lot</span>
+                    </div>
+                  </li>
                 </ul>
 
-                <Button variant="help" className="w-full mt-4" asChild>
-                  <Link to="/contact">
-                    Request a Callback
-                    <ArrowUpRight size={16} />
-                  </Link>
-                </Button>
-              </div>
-
-              {/* Other Services Navigation */}
-              <div className="sidebar-card other-services-card">
-                <h4>Other Clinical Services</h4>
-                <div className="other-services-list">
-                  {otherServices.map((s) => {
-                    const SIcon = icons[s.icon as keyof typeof icons] || ShieldCheck;
-                    return (
-                      <Link
-                        key={s.slug}
-                        to="/services/$serviceSlug"
-                        params={{ serviceSlug: s.slug }}
-                        className="other-service-item"
-                      >
-                        <div className="other-service-icon">
-                          <SIcon size={16} />
-                        </div>
-                        <div className="other-service-info">
-                          <strong>{s.title}</strong>
-                          <small>{s.tagline}</small>
-                        </div>
-                        <ArrowRight size={14} className="other-service-arrow" />
-                      </Link>
-                    );
-                  })}
-                </div>
               </div>
             </div>
           </aside>

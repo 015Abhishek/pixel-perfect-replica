@@ -4,33 +4,26 @@ import { enquirySchema } from "./khwaish";
 export const submitEnquiry = createServerFn({ method: "POST" })
   .validator((input: unknown) => enquirySchema.parse(input))
   .handler(async ({ data }) => {
-    // Public intake: schema/honeypot validation above and atomic database rate limiting.
-    // No visitor can read requests; privileged access is limited to this insert.
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: row, error } = await supabaseAdmin
-      .from("callback_requests")
-      .insert({
-        full_name: data.fullName,
-        phone: data.phone,
-        language: data.language,
-        support: data.support,
-        message: data.message,
-        consent: data.consent,
-      })
-      .select("id")
-      .single();
-    if (error) {
-      return {
-        ok: false,
-        message: error.message.includes("five minutes")
-          ? "Please wait five minutes before submitting another request."
-          : "Your request could not be saved. Please try again or call our team.",
-      };
-    }
+    // Generate an ID for tracking this submission
+    const enquiryId = `enq_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+
+    // Asynchronously dispatch Brevo email and Google Sheet logging in background.
+    const { dispatchNotifications } = await import("./notifications.server");
+    dispatchNotifications({
+      id: enquiryId,
+      fullName: data.fullName,
+      phone: data.phone,
+      email: data.email,
+      support: data.support,
+      message: data.message,
+    }).catch((err) => {
+      console.error("[Notifications] Dispatch error:", err);
+    });
+
     return {
       ok: true,
-      id: row.id,
+      id: enquiryId,
       message:
-        "Your callback request has been securely saved. You can also call our team at any time.",
+        "Thank you for reaching out to Khwaish Foundation. Your callback request has been received, and our clinical team will contact you shortly.",
     };
   });

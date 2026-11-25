@@ -24,7 +24,7 @@ function Page() {
           "De-addiction assessment, psychiatric support, counselling and general health assessment in Ahmedabad."
         }
       />
-      <ServicesSection />
+      <ServicesSection showHeader={false} />
       <FAQSection />
       <CallToAction />
     </>

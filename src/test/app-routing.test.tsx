@@ -34,9 +34,10 @@ describe("App routing", () => {
     });
   });
 
-  it("matches /facilities and /treatments routes", () => {
+  it("matches /facilities, /treatments and /blogs routes", () => {
     expect(router.matchRoutes("/facilities").at(-1)?.routeId).not.toBe(rootRouteId);
     expect(router.matchRoutes("/treatments").at(-1)?.routeId).not.toBe(rootRouteId);
+    expect(router.matchRoutes("/blogs").at(-1)?.routeId).not.toBe(rootRouteId);
   });
 });
 

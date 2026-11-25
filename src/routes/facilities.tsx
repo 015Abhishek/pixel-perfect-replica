@@ -2,29 +2,35 @@ import { createFileRoute } from "@tanstack/react-router";
 import {
   PageIntro,
   FacilitiesSection,
+  FacilityAmenitiesSection,
+  CareStandardsSection,
   WellnessSection,
   CallToAction,
 } from "@/components/khwaish-sections";
 import { pageHead } from "@/lib/khwaish";
+
 export const Route = createFileRoute("/facilities")({
   head: () =>
     pageHead(
-      "Facilities",
-      "Learn about our approach to a supportive rehabilitation environment. Genuine centre photographs will be shared when available.",
+      "Facilities & Amenities",
+      "Khwaish Foundation - Nasha Mukti Kendra offers wheelchair accessibility, free parking, nursing room, onsite services, and a peaceful recovery environment in Gujarat.",
     ),
   component: Page,
 });
+
 function Page() {
   return (
     <>
       <PageIntro
-        label={"Facilities"}
-        title={"A Space for Your Next Chapter."}
+        label={"Facilities & Amenities"}
+        title={"A Peaceful Environment Designed for Transformation."}
         text={
-          "Learn about our approach to a supportive rehabilitation environment. Genuine centre photographs will be shared when available."
+          "A renowned rehabilitation and de-addiction center in Gujarat, India. Offering a peaceful natural atmosphere, comprehensive mental and physical care, and barrier-free accessible facilities."
         }
       />
       <FacilitiesSection />
+      <FacilityAmenitiesSection />
+      <CareStandardsSection />
       <WellnessSection />
       <CallToAction />
     </>

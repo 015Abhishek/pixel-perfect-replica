@@ -1,0 +1,6 @@
+{
+  "css.lint.unknownAtRules": "ignore",
+  "css.lint.duplicateProperties": "ignore",
+  "css.lint.vendorPrefix": "ignore",
+  "files.eol": "\n"
+}

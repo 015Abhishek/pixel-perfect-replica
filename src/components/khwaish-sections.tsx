@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { useState, type FormEvent } from "react";
+import { useState, useEffect, type FormEvent } from "react";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -31,44 +31,67 @@ import {
   Utensils,
   Trees,
   Flower2,
+  Star,
+  Quote,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Accessibility,
+  Car,
+  Baby,
+  Building2,
+  Stethoscope,
+  Award,
+  Compass,
+  HeartPulse,
+  ShieldAlert,
+  BookOpen,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  type CarouselApi,
+} from "@/components/ui/carousel";
+import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import photo from "@/assets/counselling.jpg.asset.json";
 import {
   business,
   services,
   treatments,
+  treatmentPhilosophy,
+  detailedTreatmentPrograms,
+  treatmentPhases,
+  treatmentModalities,
+  treatmentFaqs,
   facilityItems,
+  centerOverview,
+  qualityBenchmarks,
+  facilityFeatures,
+  doctorProfile,
+  reviews,
   journey,
   faqs,
   enquirySchema,
   supportOptions,
 } from "@/lib/khwaish";
 import { submitEnquiry } from "@/lib/enquiry.functions";
-
-export const icons = {
-  assessment: ClipboardCheck,
-  brain: Brain,
-  chat: MessageCircle,
-  heart: Heart,
-  activity: Activity,
-  tobacco: CigaretteOff,
-  alcohol: WineOff,
-};
+import { icons } from "@/lib/khwaish-icons";
 export function SectionHeading({
   eyebrow,
   title,
   text,
   center = false,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   text?: string;
   center?: boolean;
 }) {
   return (
     <div className={`section-heading ${center ? "center" : ""}`}>
-      <div className="eyebrow">{eyebrow}</div>
+      {eyebrow && <div className="eyebrow">{eyebrow}</div>}
       <h2>{title}</h2>
       {text && <p>{text}</p>}
     </div>
@@ -115,25 +138,11 @@ export function Hero() {
               </Link>
             </Button>
           </div>
-          <div className="hero-trust">
-            <span>
-              <ShieldCheck />
-              Established in 2022
-            </span>
-            <span>
-              <Clock3 />
-              Open 24/7
-            </span>
-            <span>
-              <Languages />
-              English, Hindi & Gujarati
-            </span>
-          </div>
         </div>
         <div className="hero-photo">
           <img
-            src={photo.url}
-            alt="A supportive conversation in a bright counselling setting"
+            src="/hero-recovery.jpg"
+            alt="Compassionate counseling and recovery session at Khwaish Foundation Ahmedabad"
             fetchPriority="high"
           />
         </div>
@@ -172,7 +181,7 @@ export function AboutSection({ full = false }: { full?: boolean }) {
         <div className="about-visual">
           <img
             src="/about-recovery.jpg"
-            alt="Supportive clinical consultation at Khwaish Foundation Ahmedabad"
+            alt="Khwaish Foundation Nasha Mukti Kendra center building and serene recovery environment in Gujarat"
             loading="lazy"
           />
           <div className="established-tag">
@@ -239,21 +248,87 @@ export function AboutSection({ full = false }: { full?: boolean }) {
     </section>
   );
 }
-export function ServicesSection() {
+
+export function DoctorSection() {
+  return (
+    <section className="section section-white doctor-section">
+      <div className="site-container">
+        <SectionHeading
+          eyebrow="Medical Leadership & Expertise"
+          title="Clinical Direction Grounded in Empathy & Science."
+          text="At Khwaish Foundation, recovery is guided by experienced psychiatric and medical professionals who provide dedicated personal attention at every step."
+        />
+
+        <div className="doctor-card">
+          <div className="doctor-image-wrapper">
+            <img
+              src={doctorProfile.image}
+              alt={`${doctorProfile.name} - ${doctorProfile.designation}`}
+              className="doctor-image"
+              loading="lazy"
+            />
+            <div className="doctor-experience-tag">
+              <Award size={16} />
+              <span>{doctorProfile.experience}</span>
+            </div>
+          </div>
+
+          <div className="doctor-info-content">
+            <div className="doctor-meta-top">
+              <span className="doctor-specialty-badge">Chief Medical Consultant</span>
+              <h3 className="doctor-name">{doctorProfile.name}</h3>
+              <p className="doctor-credentials">{doctorProfile.qualification}</p>
+            </div>
+
+            <p className="doctor-bio">{doctorProfile.bio}</p>
+
+            <div className="doctor-specialties-block">
+              <h4>Key Areas of Clinical Focus</h4>
+              <div className="doctor-specialties-grid">
+                {doctorProfile.specialties.map((s) => (
+                  <div key={s} className="doctor-specialty-item">
+                    <CheckCircle2 size={16} className="highlight-chip-icon" />
+                    <span>{s}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="doctor-cta-row">
+              <div className="doctor-schedule-note">
+                <Clock3 size={16} />
+                <span>{doctorProfile.schedule}</span>
+              </div>
+              <Button asChild variant="default">
+                <Link to="/contact">
+                  Speak with Our Medical Team
+                  <ArrowUpRight size={16} />
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function ServicesSection({ showHeader = true }: { showHeader?: boolean } = {}) {
   return (
     <section className="section">
       <div className="site-container">
-        <div className="section-topline">
-          <SectionHeading
-            eyebrow="Our core services"
-            title="Comprehensive Care for a Healthier Tomorrow."
-            text="Thoughtful assessment, counselling and healthcare support at every stage of the recovery journey."
-          />
-          <Link className="text-link" to="/services">
-            Explore all services
-            <ArrowUpRight />
-          </Link>
-        </div>
+        {showHeader && (
+          <div className="section-topline">
+            <SectionHeading
+              title="Comprehensive Care for a Healthier Tomorrow."
+              text="Thoughtful assessment, counselling and healthcare support at every stage of the recovery journey."
+            />
+            <Link className="text-link" to="/services">
+              Explore all services
+              <ArrowUpRight />
+            </Link>
+          </div>
+        )}
         <div className="service-grid">
           {services.map((s) => {
             const Icon = icons[s.icon as keyof typeof icons] || ShieldCheck;
@@ -313,6 +388,247 @@ export function ServicesSection() {
     </section>
   );
 }
+export function TreatmentPhilosophySection() {
+  const iconMap: Record<string, typeof Brain> = {
+    Brain,
+    HeartPulse,
+    Sparkles,
+    Users,
+  };
+
+  return (
+    <section className="section section-white treatment-philosophy-section">
+      <div className="site-container">
+        <div className="treatment-philosophy-card">
+          <span className="overview-pill-badge">{treatmentPhilosophy.eyebrow}</span>
+          <h2 className="treatment-philosophy-title">{treatmentPhilosophy.title}</h2>
+          <p className="treatment-philosophy-lead">{treatmentPhilosophy.description}</p>
+          <div className="treatment-pillars-grid">
+            {treatmentPhilosophy.pillars.map((pillar) => {
+              const Icon = iconMap[pillar.icon] || ShieldCheck;
+              return (
+                <div key={pillar.title} className="treatment-pillar-item">
+                  <div className="treatment-pillar-icon">
+                    <Icon size={22} />
+                  </div>
+                  <div>
+                    <h4>{pillar.title}</h4>
+                    <p>{pillar.text}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function TreatmentProgramsGridSection() {
+  return (
+    <section className="section treatment-programs-section">
+      <div className="site-container">
+        <SectionHeading
+          eyebrow="Specialized Inpatient Programs"
+          title="Targeted Treatment for Every Dependency Challenge."
+          text="Every addiction has unique physical, biochemical, and behavioral profiles. Our inpatient programs are designed to provide targeted, medical and psychological intervention."
+        />
+
+        <div className="treatment-programs-grid">
+          {detailedTreatmentPrograms.map((prog) => (
+            <article key={prog.slug} className="treatment-program-card">
+              <div className="treatment-program-header">
+                <span className="treatment-program-badge">{prog.badge}</span>
+                <span className="treatment-duration-chip">
+                  <Clock3 size={13} />
+                  {prog.duration}
+                </span>
+              </div>
+
+              <h3>{prog.title}</h3>
+              <p className="treatment-program-desc">{prog.description}</p>
+
+              <div className="treatment-protocol-box">
+                <strong>Core Clinical Protocols</strong>
+                <ul className="treatment-protocol-list">
+                  {prog.protocols.map((protocol) => (
+                    <li key={protocol}>
+                      <Check size={14} className="treatment-check-icon" />
+                      <span>{protocol}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="treatment-card-footer">
+                <Button variant="help" className="w-full" asChild>
+                  <Link to="/contact">
+                    Enquire About This Program
+                    <ArrowUpRight size={16} />
+                  </Link>
+                </Button>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function TreatmentProcessSection() {
+  return (
+    <section className="section section-white treatment-process-section">
+      <div className="site-container">
+        <SectionHeading
+          center
+          eyebrow="The 4-Stage Recovery Journey"
+          title="How Rehabilitation Progresses from Day One."
+          text="A clear, structured, and clinically phased roadmap guiding residents safely from initial detoxification to long-term sobriety."
+        />
+
+        <div className="treatment-phases-grid">
+          {treatmentPhases.map((phase) => (
+            <div key={phase.step} className="treatment-phase-card">
+              <div className="treatment-phase-top">
+                <span className="treatment-phase-step">{phase.step}</span>
+                <span className="treatment-phase-timeframe">{phase.timeframe}</span>
+              </div>
+              <h3>{phase.phase}</h3>
+              <p>{phase.summary}</p>
+              <ul className="treatment-phase-features">
+                {phase.features.map((feat) => (
+                  <li key={feat}>
+                    <CheckCircle2 size={14} className="highlight-chip-icon" />
+                    <span>{feat}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function TherapyModalitiesSection() {
+  const iconMap: Record<string, typeof Brain> = {
+    Brain,
+    Compass,
+    Users,
+    Flower2,
+    HeartHandshake,
+    HeartPulse,
+  };
+
+  return (
+    <section className="section therapy-modalities-section">
+      <div className="site-container">
+        <SectionHeading
+          eyebrow="Evidence-Based Therapies"
+          title="Clinical Interventions That Rewire Habits."
+          text="Our multidisciplinary framework integrates proven psychotherapeutic modalities with physical rejuvenation to restore mental balance."
+        />
+
+        <div className="therapy-modalities-grid">
+          {treatmentModalities.map((mod) => {
+            const Icon = iconMap[mod.icon] || Sparkles;
+            return (
+              <div key={mod.title} className="therapy-modality-card">
+                <div className="therapy-modality-icon">
+                  <Icon size={22} />
+                </div>
+                <h3>{mod.title}</h3>
+                <p>{mod.description}</p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function MaleOnlyAdvantageSection() {
+  const advantages = [
+    {
+      title: "Zero Social & Romantic Distractions",
+      desc: "Allows residents to direct 100% of their mental energy and focus onto personal healing and self-discovery.",
+    },
+    {
+      title: "Emotional Vulnerability Without Judgment",
+      desc: "Men often suppress pain. In an all-male peer group, residents open up about grief, guilt, trauma, and fear without hesitation.",
+    },
+    {
+      title: "Lifelong Brotherhood & Peer Accountability",
+      desc: "Deep bonds formed through shared routine, meditation, dining, and recovery build a peer support network that lasts for years.",
+    },
+    {
+      title: "Customized Behavioral Curriculum",
+      desc: "Group sessions address specific societal pressures, family breadwinner stress, anger management, and male health triggers.",
+    },
+  ];
+
+  return (
+    <section className="section section-white male-advantage-section">
+      <div className="site-container">
+        <SectionHeading
+          eyebrow="Specialized Environment"
+          title="Why a Dedicated Male-Only Rehabilitation Center?"
+          text="Clinical studies demonstrate that single-gender residential recovery environments foster significantly higher rates of emotional transparency, deeper peer trust, and superior long-term abstinence outcomes."
+        />
+
+        <div className="male-advantage-grid">
+          {advantages.map((adv) => (
+            <div key={adv.title} className="male-advantage-item">
+              <div className="male-advantage-check">
+                <CheckCircle2 size={18} />
+              </div>
+              <div>
+                <h4>{adv.title}</h4>
+                <p>{adv.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function TreatmentFAQSection() {
+  return (
+    <section className="section treatment-faq-section">
+      <div className="site-container faq-layout">
+        <div>
+          <SectionHeading
+            eyebrow="Common Treatment Questions"
+            title="Clear Answers for Families & Patients."
+            text="Making the decision to begin rehabilitation can feel overwhelming. Here are answers to the questions families ask most often."
+          />
+          <Link className="text-link" to="/contact">
+            Speak directly with our clinical intake team
+            <ArrowUpRight />
+          </Link>
+        </div>
+        <div>
+          {treatmentFaqs.map(([q, a]) => (
+            <details className="faq-item" key={q}>
+              <summary>
+                {q}
+                <Plus />
+              </summary>
+              <p>{a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function TreatmentsSection() {
   return (
     <section className="section section-white">
@@ -428,6 +744,117 @@ export function JourneySection() {
     </section>
   );
 }
+export function FacilitiesOverviewSection() {
+  return (
+    <section className="section section-white facilities-overview-section">
+      <div className="site-container">
+        <div className="facilities-overview-card">
+          <div className="facilities-overview-badge-row">
+            <span className="overview-pill-badge">{centerOverview.region}</span>
+            <span className="overview-pill-badge">High Standard of Care</span>
+            <span className="overview-pill-badge">Peaceful &amp; Natural Setting</span>
+          </div>
+          <h2 className="facilities-overview-title">{centerOverview.name}</h2>
+          <p className="facilities-overview-lead">{centerOverview.description}</p>
+          <div className="facilities-highlights-row">
+            {centerOverview.highlights.map((h) => (
+              <div key={h} className="facility-overview-highlight-chip">
+                <CheckCircle2 size={16} className="highlight-chip-icon" />
+                <span>{h}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function FacilityAmenitiesSection() {
+  const iconMap: Record<string, typeof Accessibility> = {
+    Accessibility,
+    Car,
+    Baby,
+    Building2,
+  };
+
+  return (
+    <section className="section amenities-section">
+      <div className="site-container">
+        <SectionHeading
+          eyebrow="Accessibility & Practical Facilities"
+          title="Comfort, Inclusivity & Free Onsite Access."
+          text="Designed so that families and residents experience easy, dignified, and barrier-free access from the moment they arrive."
+        />
+        <div className="amenities-grid">
+          {facilityFeatures.map((feat) => {
+            const Icon = iconMap[feat.icon] || Accessibility;
+            return (
+              <div className="amenity-card" key={feat.category}>
+                <div className="amenity-header">
+                  <div className="amenity-icon-wrap">
+                    <Icon size={22} />
+                  </div>
+                  <div className="amenity-header-meta">
+                    <span className="amenity-badge">{feat.badge}</span>
+                    <h3>{feat.category}</h3>
+                  </div>
+                </div>
+                <ul className="amenity-list">
+                  {feat.items.map((item) => (
+                    <li key={item}>
+                      <Check size={16} className="amenity-check-icon" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function CareStandardsSection() {
+  const iconMap: Record<string, typeof HeartHandshake> = {
+    HeartHandshake,
+    Stethoscope,
+    ShieldCheck,
+    Award,
+  };
+
+  return (
+    <section className="section section-white care-standards-section">
+      <div className="site-container">
+        <SectionHeading
+          eyebrow="Feedback & Quality Standards"
+          title="What Patients & Families Experience."
+          text="A center recognized for genuine empathy, dedicated counselors, clean surroundings, and transformative therapeutic programs."
+        />
+        <div className="care-standards-grid">
+          {qualityBenchmarks.map((b) => {
+            const Icon = iconMap[b.icon] || HeartHandshake;
+            return (
+              <div className="care-standard-card" key={b.key}>
+                <div className="care-standard-top">
+                  <div className="care-standard-icon">
+                    <Icon size={20} />
+                  </div>
+                  <span className="care-standard-badge">{b.badge}</span>
+                </div>
+                <h3>{b.title}</h3>
+                <p>{b.text}</p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function FacilitiesSection() {
   return (
     <section className="section section-white">
@@ -495,25 +922,143 @@ export function WellnessSection() {
     </section>
   );
 }
-export function StoriesSection() {
+export function ReviewsSection() {
+  const [api, setApi] = useState<CarouselApi>();
+  const [current, setCurrent] = useState(0);
+  const [count, setCount] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
+
+  const getInitials = (name: string) =>
+    name
+      .split(" ")
+      .map((part) => part[0])
+      .join("")
+      .slice(0, 2);
+
+  useEffect(() => {
+    if (!api) return;
+    setCount(api.scrollSnapList().length);
+    setCurrent(api.selectedScrollSnap() + 1);
+
+    const onSelect = () => {
+      setCurrent(api.selectedScrollSnap() + 1);
+    };
+
+    api.on("select", onSelect);
+    api.on("reInit", onSelect);
+
+    return () => {
+      api.off("select", onSelect);
+      api.off("reInit", onSelect);
+    };
+  }, [api]);
+
+  // Autoplay from right to left in a loop, pausing on hover
+  useEffect(() => {
+    if (!api || isHovered) return;
+
+    const interval = setInterval(() => {
+      api.scrollNext();
+    }, 4000);
+
+    return () => clearInterval(interval);
+  }, [api, isHovered]);
+
   return (
-    <section className="section section-white">
+    <section className="section section-white" id="reviews">
       <div className="site-container">
-        <SectionHeading center eyebrow="Stories of hope" title="Experiences That Inspire Hope." />
-        <div className="story-empty">
-          <HeartHandshake />
-          <p>
-            <strong>Every story deserves dignity and privacy.</strong>
-          </p>
-          <p>
-            Genuine experiences will be shared here only with permission. We do not publish patient
-            identities or personal health information.
-          </p>
+        <SectionHeading
+          center
+          eyebrow="Patient & Family Testimonials"
+          title="Real Stories of Sobriety, Hope & Transformation."
+          text="Read how structured care, clinical counseling, and a supportive male-only environment have helped individuals and families across Gujarat reclaim their lives."
+        />
+
+        {/* Reviews Slider with Forward & Backward Buttons on Both Sides */}
+        <div
+          className="reviews-slider-outer"
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
+        >
+          {/* Backward Button on Left Side */}
+          <button
+            type="button"
+            className="reviews-side-nav-btn prev"
+            onClick={() => api?.scrollPrev()}
+            aria-label="Previous review (move backward)"
+          >
+            <ChevronLeft size={22} />
+          </button>
+
+          {/* Slider Carousel Moving Right to Left in Loop */}
+          <Carousel
+            opts={{ align: "start", loop: true }}
+            setApi={setApi}
+            className="reviews-carousel-wrapper"
+          >
+            <CarouselContent className="-ml-6">
+              {reviews.map((r) => (
+                <CarouselItem key={r.id} className="pl-6 basis-full md:basis-1/2 lg:basis-1/3">
+                  <article className="review-card">
+                    <div className="review-card-header">
+                      <div className="review-stars-row">
+                        {[...Array(r.rating)].map((_, i) => (
+                          <Star key={i} className="star-filled" size={15} />
+                        ))}
+                      </div>
+                      <span className="review-date-badge">{r.date}</span>
+                    </div>
+
+                    <h3 className="review-title">"{r.title}"</h3>
+                    <p className="review-quote">{r.quote}</p>
+
+                    <div className="review-card-footer">
+                      <div className="review-user-info">
+                        <div className="review-avatar">{getInitials(r.name)}</div>
+                        <div>
+                          <strong className="review-user-name">{r.name}</strong>
+                          <span className="review-user-role">
+                            {r.role} · {r.location}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+          </Carousel>
+
+          {/* Forward Button on Right Side */}
+          <button
+            type="button"
+            className="reviews-side-nav-btn next"
+            onClick={() => api?.scrollNext()}
+            aria-label="Next review (move forward)"
+          >
+            <ChevronRight size={22} />
+          </button>
         </div>
+
+        {/* Dots Pagination */}
+        {count > 1 && (
+          <div className="reviews-dots-nav" aria-hidden="true">
+            {Array.from({ length: count }).map((_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                className={`reviews-dot ${current === idx + 1 ? "active" : ""}`}
+                onClick={() => api?.scrollTo(idx)}
+                aria-label={`Go to slide ${idx + 1}`}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );
 }
+export const StoriesSection = ReviewsSection;
 export function FAQSection() {
   return (
     <section className="section">
@@ -549,13 +1094,14 @@ export function EnquiryForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState("");
+  const [phone, setPhone] = useState("");
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
     const parsed = enquirySchema.safeParse({
       fullName: form.get("fullName"),
-      phone: form.get("phone"),
-      language: form.get("language"),
+      phone: phone,
+      email: form.get("email"),
       support: form.get("support"),
       message: form.get("message"),
       consent: form.get("consent") === "on",
@@ -592,8 +1138,29 @@ export function EnquiryForm() {
       </p>
       {result ? (
         <div className="form-success" role="status">
-          <ShieldCheck className="mb-3" />
-          {result}
+          <div className="form-success-icon">
+            <CheckCircle2 size={28} />
+          </div>
+          <h4>Thank You! Request Received</h4>
+          <p>{result}</p>
+          <div className="form-success-actions">
+            <Button variant="help" asChild>
+              <a href="tel:+919825634567">
+                <Phone size={15} />
+                Call {business.phone}
+              </a>
+            </Button>
+            <button
+              type="button"
+              className="form-success-reset"
+              onClick={() => {
+                setResult("");
+                setPhone("");
+              }}
+            >
+              Send Another Request
+            </button>
+          </div>
         </div>
       ) : (
         <>
@@ -614,20 +1181,27 @@ export function EnquiryForm() {
               <input
                 name="phone"
                 type="tel"
+                inputMode="numeric"
                 autoComplete="tel"
                 placeholder="10-digit mobile number"
-                maxLength={18}
+                maxLength={10}
+                value={phone}
+                onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
                 aria-invalid={!!errors["phone"]}
               />
               {errors["phone"] && <span className="form-error">{errors["phone"]}</span>}
             </label>
             <label className="form-field">
-              Preferred Language
-              <select name="language">
-                {business.languages.map((v) => (
-                  <option key={v}>{v}</option>
-                ))}
-              </select>
+              Email Address *
+              <input
+                name="email"
+                type="email"
+                autoComplete="email"
+                placeholder="name.example+care@domain.com"
+                maxLength={254}
+                aria-invalid={!!errors["email"]}
+              />
+              {errors["email"] && <span className="form-error">{errors["email"]}</span>}
             </label>
             <label className="form-field">
               Support You’re Looking For
@@ -728,9 +1302,9 @@ export function ContactSection() {
                 href="https://wa.me/919825634567"
                 target="_blank"
                 rel="noreferrer"
-                aria-label="WhatsApp"
+                aria-label="Khwaish on WhatsApp"
               >
-                <MessageCircle />
+                <WhatsAppIcon size={20} />
               </a>
             </Button>
             <Button variant="ghost" size="icon" asChild>
@@ -738,7 +1312,7 @@ export function ContactSection() {
                 href="https://www.instagram.com/khwaish_foundation_ahmedabad"
                 target="_blank"
                 rel="noreferrer"
-                aria-label="Instagram"
+                aria-label="Khwaish on Instagram"
               >
                 <Instagram />
               </a>
@@ -748,7 +1322,7 @@ export function ContactSection() {
                 href="https://www.youtube.com/@khwaishfoundation"
                 target="_blank"
                 rel="noreferrer"
-                aria-label="YouTube"
+                aria-label="Khwaish on YouTube"
               >
                 <Youtube />
               </a>
@@ -763,18 +1337,75 @@ export function ContactSection() {
 export function MapPlaceholder() {
   return (
     <div className="site-container pb-14">
-      <div className="map-placeholder">
-        <MapPin />
-        <h3 className="text-sm mt-3">Naroda Dehgam Road, Ahmedabad</h3>
-        <p>
-          Exact map pin awaiting verification. Please call our team for directions before visiting.
-        </p>
-        <Button asChild variant="calm">
-          <a href="tel:+919825634567">
-            <Phone />
-            Call for Directions
-          </a>
-        </Button>
+      <div className="contact-map-layout">
+        {/* Left: Map with more width */}
+        <div className="contact-map-wrapper">
+          <iframe
+            title="Khwaish Foundation Location Map - Naroda Dehgam Road Ahmedabad"
+            src="https://maps.google.com/maps?q=Naroda+Dehgam+Road+Ahmedabad+Gujarat+382330&t=&z=14&ie=UTF8&iwloc=&output=embed"
+            width="100%"
+            height="100%"
+            style={{ border: 0 }}
+            allowFullScreen={false}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="contact-map-iframe"
+          />
+        </div>
+
+        {/* Right: Text Information Card */}
+        <div className="contact-map-info-card">
+          <div className="contact-map-info-header">
+            <span className="contact-map-badge">Facility Location</span>
+            <div className="contact-map-heading-wrap">
+              <div className="contact-map-pin-circle">
+                <MapPin size={20} />
+              </div>
+              <h3>Naroda Dehgam Road, Ahmedabad</h3>
+            </div>
+          </div>
+
+          <p className="contact-map-address">
+            Ground Floor, Block A/1, Narayan Farm, Near Vadodra Patiya, Near Shari Restaurant, Near
+            Devam Glass, Near Amitraj Farm, Ahmedabad Modasa Highway Road, Naroda Dehgam Road,
+            Ahmedabad-382330, Gujarat
+          </p>
+
+          <div className="contact-map-highlights">
+            <div className="contact-map-highlight-item">
+              <Clock3 size={15} />
+              <span>Open 24 hours a day, 7 days a week</span>
+            </div>
+            <div className="contact-map-highlight-item">
+              <Accessibility size={15} />
+              <span>Wheelchair accessible &amp; free parking</span>
+            </div>
+          </div>
+
+          <p className="contact-map-notice">
+            Exact map pin &amp; route guidance available 24/7. Please call our team for directions
+            before visiting.
+          </p>
+
+          <div className="contact-map-actions">
+            <Button asChild variant="default" className="contact-map-call-btn">
+              <a href="tel:+919825634567">
+                <Phone size={15} />
+                Call for Directions
+              </a>
+            </Button>
+            <Button asChild variant="calm">
+              <a
+                href="https://maps.google.com/?q=Naroda+Dehgam+Road+Ahmedabad+Gujarat+382330"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <ArrowUpRight size={15} />
+                Open in Maps
+              </a>
+            </Button>
+          </div>
+        </div>
       </div>
     </div>
   );
