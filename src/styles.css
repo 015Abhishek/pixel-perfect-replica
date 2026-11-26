@@ -61,9 +61,11 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 96px;
+  overflow-x: clip;
 }
 body {
   margin: 0;
+  overflow-x: clip;
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
@@ -2463,11 +2465,11 @@ textarea {
 
 @media (max-width: 640px) {
   .reviews-slider-outer {
-    gap: 8px;
+    gap: 6px;
   }
   .reviews-side-nav-btn {
-    width: 38px;
-    height: 38px;
+    width: 32px;
+    height: 32px;
   }
   .reviews-pagination-row {
     flex-direction: column;
@@ -3064,9 +3066,10 @@ textarea {
   .mobile-controls {
     display: flex;
   }
-  .hero-grid {
+  .hero-grid,
+  .split-section {
     grid-template-columns: 1fr;
-    gap: 48px;
+    gap: 40px;
   }
   .service-grid,
   .treatment-grid {
@@ -3131,12 +3134,36 @@ textarea {
   .site-container {
     padding-inline: 20px;
   }
+  .section {
+    padding-block: 56px;
+  }
+  .section-heading h2 {
+    font-size: 28px;
+  }
+  .section-topline {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .page-intro {
+    padding-block: 44px 36px;
+  }
+  .page-intro h1 {
+    font-size: 30px;
+  }
   .topbar-inner {
     justify-content: center;
     font-size: 11px;
   }
   .topbar-inner > span:last-child {
     display: none;
+  }
+  .header-inner {
+    height: 74px;
+    gap: 12px;
+  }
+  .brand {
+    gap: 10px;
   }
   .brand-name {
     font-size: 16px;
@@ -3150,10 +3177,10 @@ textarea {
     height: 52px;
   }
   .hero {
-    padding-block: 45px 40px;
+    padding-block: 40px 36px;
   }
   .hero h1 {
-    font-size: 36px;
+    font-size: 34px;
   }
   .hero-actions {
     flex-direction: column;
@@ -3168,11 +3195,44 @@ textarea {
     border-radius: 20px;
   }
   .recovery-note {
-    left: 10px;
-    right: 10px;
-    bottom: -15px;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
     max-width: none;
-    padding: 16px;
+    padding: 14px 16px;
+    gap: 12px;
+  }
+  .about-visual img {
+    height: 300px;
+  }
+  .established-tag {
+    bottom: 14px;
+    left: 14px;
+    padding: 12px 16px;
+    gap: 10px;
+  }
+  .established-tag strong {
+    font-size: 26px;
+  }
+  .check-list {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .enquiry-form {
+    padding: 24px 18px;
+    border-radius: 20px;
+  }
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .cta-band {
+    padding: 36px 24px;
+    border-radius: 20px;
+  }
+  .cta-actions {
+    flex-wrap: wrap;
+    width: 100%;
   }
   .trust-grid {
     grid-template-columns: 1fr;
@@ -3229,10 +3289,30 @@ textarea {
     flex-direction: column;
   }
   .whatsapp-float {
-    right: 20px;
-    bottom: 20px;
-    width: 50px;
-    height: 50px;
+    right: 16px;
+    bottom: 16px;
+    width: 48px;
+    height: 48px;
+  }
+}
+@media (max-width: 400px) {
+  .site-container {
+    padding-inline: 16px;
+  }
+  .brand-logo-wrap,
+  .brand-logo {
+    width: 46px;
+    height: 46px;
+  }
+  .brand-name {
+    font-size: 14.5px;
+  }
+  .brand-subtitle {
+    font-size: 7.5px;
+    letter-spacing: 1.4px;
+  }
+  .hero h1 {
+    font-size: 30px;
   }
 }
 /* Service Detail Page */
