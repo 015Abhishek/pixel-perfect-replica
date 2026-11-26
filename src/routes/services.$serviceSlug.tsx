@@ -3,7 +3,7 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  CheckCircle2,
+  CircleDot,
   Phone,
   ShieldCheck,
   Clock3,
@@ -119,7 +119,7 @@ function ServiceDetailPage() {
               <div className="service-highlights-grid">
                 {service.highlights.map((h, i) => (
                   <div className="service-highlight-item" key={i}>
-                    <CheckCircle2 className="highlight-check-icon" size={20} />
+                    <CircleDot className="highlight-check-icon" size={20} />
                     <span>{h}</span>
                   </div>
                 ))}

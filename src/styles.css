@@ -237,17 +237,19 @@ textarea {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+  box-shadow: 0 4px 20px -8px rgba(15, 23, 42, 0.06);
   transition: box-shadow 0.3s;
 }
 .header-inner {
   height: 84px;
   display: flex;
   align-items: center;
-  gap: 28px;
+  justify-content: space-between;
+  gap: 20px;
 }
 
 /* Brand */
@@ -303,34 +305,43 @@ textarea {
 /* Navigation Links */
 .desktop-nav {
   display: flex;
-  gap: 6px;
-  margin-left: auto;
+  gap: 4px;
+  margin-inline: auto;
+  padding: 5px;
   align-items: center;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--muted) 65%, #ffffff);
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
 }
 .nav-link {
   font-size: 13px;
   font-weight: 500;
   color: var(--muted-foreground);
-  padding: 8px 14px;
+  padding: 8px 15px;
   border-radius: 999px;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
+  white-space: nowrap;
 }
 .nav-link:hover {
   color: var(--foreground);
-  background: color-mix(in oklab, var(--primary) 8%, transparent);
+  background: rgba(255, 255, 255, 0.65);
 }
 .nav-link.active {
   color: var(--primary);
-  background: color-mix(in oklab, var(--primary) 12%, transparent);
+  background: #ffffff;
   font-weight: 600;
+  box-shadow: 0 2px 8px -1px rgba(15, 23, 42, 0.09);
 }
 .header-help {
   height: 42px;
   font-size: 13px;
   font-weight: 600;
+  color: #ffffff;
   padding: 0 20px;
   border-radius: 999px;
+  flex-shrink: 0;
   background: linear-gradient(135deg, var(--primary) 0%, oklch(0.54 0.17 235) 100%);
   box-shadow: 0 4px 14px 0 oklch(0.48 0.165 248 / 0.35);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -348,13 +359,20 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 16px 24px 24px;
-  background: var(--card);
+  padding: 16px 20px 24px;
+  background: rgba(255, 255, 255, 0.98);
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
   border-bottom: 1px solid var(--border);
-  animation: entrance 0.3s ease both;
+  box-shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.12);
+  animation: entrance 0.28s ease both;
 }
 .mobile-menu .nav-link {
   padding: 12px 16px;
+  border-radius: 12px;
+}
+.mobile-menu .nav-link.active {
+  background: color-mix(in oklab, var(--primary) 10%, transparent);
+  box-shadow: none;
 }
 
 /* Hero Section */
@@ -810,15 +828,17 @@ textarea {
   gap: 24px;
 }
 .service-card {
-  background: var(--card);
-  border: 1px solid var(--border);
+  background: #0f172a;
+  border: 1px solid rgba(15, 23, 42, 0.12);
   border-radius: 20px;
   padding: 0;
+  min-height: 410px;
   display: flex;
   flex-direction: column;
+  justify-content: flex-end;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 4px 18px -4px rgba(15, 23, 42, 0.05);
+  box-shadow: 0 10px 28px -6px rgba(15, 23, 42, 0.14);
   transition:
     transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
@@ -844,23 +864,25 @@ textarea {
 
 .service-card:hover {
   transform: translateY(-8px);
-  border-color: color-mix(in oklab, var(--primary) 35%, var(--border));
-  box-shadow: 0 16px 36px -8px rgba(15, 23, 42, 0.08);
+  border-color: color-mix(in oklab, var(--primary) 45%, rgba(255, 255, 255, 0.2));
+  box-shadow: 0 20px 40px -8px rgba(15, 23, 42, 0.24);
 }
 
 .service-card-media {
   display: block;
-  position: relative;
+  position: absolute;
+  inset: 0;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  height: 100%;
   overflow: hidden;
-  background: color-mix(in oklab, var(--primary) 8%, transparent);
+  z-index: 0;
   cursor: pointer;
 }
 .service-card-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 20%;
   transition:
     transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
     filter 0.4s ease;
@@ -868,6 +890,17 @@ textarea {
 .service-card:hover .service-card-media img {
   transform: scale(1.08);
   filter: contrast(1.04) saturate(1.06);
+}
+.service-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 22, 40, 0.06) 0%,
+    rgba(10, 22, 40, 0.32) 45%,
+    rgba(10, 22, 40, 0.88) 100%
+  );
+  pointer-events: none;
 }
 .service-card-tag {
   position: absolute;
@@ -894,18 +927,33 @@ textarea {
 }
 
 .service-card-content {
-  padding: 24px 28px 28px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-.service-card-content .card-icon {
-  margin-top: -46px;
-  margin-bottom: 16px;
   position: relative;
   z-index: 2;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.09);
-  border: 2.5px solid var(--card);
+  padding: 28px;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+.service-card-content a {
+  pointer-events: auto;
+}
+.service-card .card-icon {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  pointer-events: none;
 }
 .card-icon {
   background: color-mix(in oklab, var(--primary) 12%, transparent);
@@ -918,24 +966,26 @@ textarea {
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .service-card:hover .card-icon {
-  transform: scale(1.15) rotate(-6deg) translateY(-2px);
-  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  transform: scale(1.1) rotate(-3deg);
+  background: var(--primary);
+  border-color: var(--primary);
   color: #ffffff;
   box-shadow: 0 10px 24px -4px oklch(0.48 0.165 248 / 0.45);
 }
 .card-icon svg {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   transition: transform 0.3s ease;
 }
 .service-card:hover .card-icon svg {
   transform: scale(1.08);
 }
 .service-card-content h3 {
-  font-size: 19px;
-  font-weight: 600;
+  font-size: 20px;
+  font-weight: 700;
   margin: 0 0 10px;
-  color: var(--foreground);
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
 }
 .service-card-content h3 a,
 .service-title-link {
@@ -948,22 +998,22 @@ textarea {
 }
 .service-card:hover .service-title-link,
 .service-title-link:hover {
-  color: var(--primary);
+  color: #7dd3fc;
   transform: translateX(2px);
 }
 .service-card-content p {
   font-size: 13.5px;
   line-height: 1.7;
-  color: var(--muted-foreground);
-  margin: 0 0 22px;
-  flex: 1;
+  color: rgba(241, 245, 249, 0.92);
+  margin: 0 0 18px;
   transition: color 0.25s ease;
 }
 .service-card:hover .service-card-content p {
-  color: color-mix(in oklab, var(--foreground) 75%, var(--muted-foreground));
+  color: #ffffff;
 }
 .service-card-link {
   margin-top: auto;
+  color: #ffffff;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
@@ -976,7 +1026,7 @@ textarea {
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .service-card:hover .service-card-link {
-  color: var(--primary);
+  color: #7dd3fc;
   gap: 8px;
 }
 .service-card:hover .service-card-link svg {
@@ -1053,11 +1103,15 @@ textarea {
 }
 .treatment-card {
   position: relative;
-  border: 1px solid var(--border);
+  min-height: 410px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  border: 1px solid rgba(15, 23, 42, 0.12);
   border-radius: 20px;
   overflow: hidden;
-  background: var(--card);
-  box-shadow: 0 4px 18px -4px rgba(15, 23, 42, 0.04);
+  background: #0f172a;
+  box-shadow: 0 10px 28px -6px rgba(15, 23, 42, 0.14);
   transition:
     transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
@@ -1077,19 +1131,22 @@ textarea {
 
 .treatment-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 16px 36px -8px rgba(15, 23, 42, 0.08);
-  border-color: color-mix(in oklab, var(--primary) 35%, var(--border));
+  box-shadow: 0 20px 40px -8px rgba(15, 23, 42, 0.24);
+  border-color: color-mix(in oklab, var(--primary) 45%, rgba(255, 255, 255, 0.2));
 }
 .treatment-illustration {
-  position: relative;
-  height: 180px;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
-  background: color-mix(in oklab, var(--primary) 10%, transparent);
+  z-index: 0;
 }
 .treatment-bg-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 25%;
   transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .treatment-card:hover .treatment-bg-img {
@@ -1098,29 +1155,38 @@ textarea {
 .treatment-illustration-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.15) 0%, rgba(15, 23, 42, 0.65) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(10, 22, 40, 0.06) 0%,
+    rgba(10, 22, 40, 0.32) 45%,
+    rgba(10, 22, 40, 0.88) 100%
+  );
   pointer-events: none;
 }
 .treatment-icon-badge {
   position: absolute;
-  bottom: 14px;
-  right: 14px;
-  width: 42px;
-  height: 42px;
+  top: 18px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   display: grid;
   place-items: center;
-  color: var(--primary);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
   z-index: 2;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.3s ease;
 }
 .treatment-card:hover .treatment-icon-badge {
   transform: scale(1.1) rotate(-3deg);
   background: var(--primary);
+  border-color: var(--primary);
   color: #ffffff;
 }
 .treatment-icon-badge svg {
@@ -1129,26 +1195,38 @@ textarea {
   stroke-width: 1.75;
 }
 .treatment-body {
+  position: relative;
+  z-index: 2;
   padding: 28px;
+  background: transparent;
 }
 .treatment-body small {
-  color: var(--primary);
+  color: #7dd3fc;
   font-size: 10px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 1.2px;
 }
 .treatment-body h3 {
+  color: #ffffff;
   font-size: 22px;
-  font-weight: 600;
-  margin: 10px 0 12px;
+  font-weight: 700;
+  margin: 8px 0 10px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
 }
 .treatment-body p {
-  color: var(--muted-foreground);
+  color: rgba(241, 245, 249, 0.92);
   font-size: 13.5px;
-  line-height: 1.75;
-  min-height: 65px;
+  line-height: 1.7;
+  min-height: 48px;
   margin: 0;
+}
+.treatment-body .text-link {
+  color: #ffffff;
+  margin-top: 16px;
+}
+.treatment-body .text-link:hover {
+  color: #7dd3fc;
 }
 
 /* Treatment Philosophy Section */
@@ -2978,29 +3056,64 @@ textarea {
   color: #ffffff;
 }
 .footer-disclaimer {
-  font-size: 10.5px;
+  font-size: 11px;
   line-height: 1.8;
   color: oklch(0.75 0.02 240);
   margin-top: 24px;
 }
+.footer-disclaimer a {
+  color: #38bdf8;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.footer-disclaimer a:hover {
+  color: #7dd3fc;
+}
 
-/* Floating WhatsApp Button */
-.whatsapp-float {
+/* Floating Call & WhatsApp Buttons */
+.floating-actions {
   position: fixed;
   right: 28px;
   bottom: 28px;
   z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.call-float,
+.whatsapp-float {
+  position: relative;
   border-radius: 50%;
-  background: #25d366;
   color: #ffffff;
   width: 54px;
   height: 54px;
   display: grid;
   place-items: center;
-  box-shadow: 0 10px 25px -4px rgba(37, 211, 102, 0.5);
   transition:
     transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
     box-shadow 0.3s;
+}
+.call-float {
+  background: var(--primary);
+  box-shadow: 0 10px 25px -4px oklch(0.48 0.165 248 / 0.45);
+}
+.call-float:hover {
+  transform: scale(1.12) translateY(-2px);
+  box-shadow: 0 16px 32px -4px oklch(0.48 0.165 248 / 0.6);
+}
+.call-float::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--primary);
+  animation: pulseRing 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+  pointer-events: none;
+}
+.whatsapp-float {
+  background: #25d366;
+  box-shadow: 0 10px 25px -4px rgba(37, 211, 102, 0.5);
 }
 .whatsapp-float:hover {
   transform: scale(1.12) translateY(-2px);
@@ -3015,9 +3128,10 @@ textarea {
   animation: pulseRing 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
   pointer-events: none;
 }
+.call-float svg,
 .whatsapp-float svg {
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
 }
 
 /* Page Intro */
@@ -3055,6 +3169,15 @@ textarea {
 }
 
 /* Responsive Media Queries */
+@media (max-width: 1180px) {
+  .header-inner {
+    gap: 12px;
+  }
+  .nav-link {
+    padding: 7px 11px;
+    font-size: 12.5px;
+  }
+}
 @media (max-width: 1024px) {
   .site-container {
     padding-inline: 30px;
@@ -3288,9 +3411,13 @@ textarea {
   .footer-bottom {
     flex-direction: column;
   }
-  .whatsapp-float {
+  .floating-actions {
     right: 16px;
     bottom: 16px;
+    gap: 12px;
+  }
+  .call-float,
+  .whatsapp-float {
     width: 48px;
     height: 48px;
   }
@@ -3436,8 +3563,9 @@ textarea {
 }
 .service-featured-image {
   width: 100%;
-  max-height: 460px;
-  object-fit: cover;
+  height: auto;
+  max-height: 680px;
+  object-fit: contain;
   display: block;
 }
 .service-content-block {

@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
-import { business, disclaimer, services } from "@/lib/khwaish";
+import { business, services } from "@/lib/khwaish";
 import logo from "@/assets/khwaish-logo.png.asset.json";
 export const nav = [
   { to: "/", label: "Home" },
@@ -21,7 +21,6 @@ export const nav = [
   { to: "/services", label: "Our Services" },
   { to: "/treatments", label: "Treatments" },
   { to: "/facilities", label: "Facilities" },
-  { to: "/blogs", label: "Blogs" },
   { to: "/contact", label: "Contact" },
 ] as const;
 function Brand() {
@@ -64,15 +63,19 @@ export function SiteHeader() {
         <div className="site-container header-inner">
           <Brand />
           <nav className="desktop-nav" aria-label="Main navigation">
-            {nav.map((n) => (
-              <Link
-                key={n.to}
-                to={n.to}
-                className={`nav-link ${pathname === n.to ? "active" : ""}`}
-              >
-                {n.label}
-              </Link>
-            ))}
+            {nav.map((n) => {
+              const isActive =
+                n.to === "/" ? pathname === "/" : pathname === n.to || pathname.startsWith(`${n.to}/`);
+              return (
+                <Link
+                  key={n.to}
+                  to={n.to}
+                  className={`nav-link ${isActive ? "active" : ""}`}
+                >
+                  {n.label}
+                </Link>
+              );
+            })}
           </nav>
           <Button variant="help" className="header-help" asChild>
             <Link to="/contact">
@@ -99,16 +102,26 @@ export function SiteHeader() {
         </div>
         {open && (
           <nav className="mobile-menu" aria-label="Mobile navigation">
-            {nav.map((n) => (
-              <Link
-                key={n.to}
-                to={n.to}
-                className={`nav-link ${pathname === n.to ? "active" : ""}`}
-                onClick={() => setOpen(false)}
-              >
-                {n.label}
+            {nav.map((n) => {
+              const isActive =
+                n.to === "/" ? pathname === "/" : pathname === n.to || pathname.startsWith(`${n.to}/`);
+              return (
+                <Link
+                  key={n.to}
+                  to={n.to}
+                  className={`nav-link ${isActive ? "active" : ""}`}
+                  onClick={() => setOpen(false)}
+                >
+                  {n.label}
+                </Link>
+              );
+            })}
+            <Button variant="help" className="w-full mt-2" asChild>
+              <Link to="/contact" onClick={() => setOpen(false)}>
+                Get Help Now
+                <ArrowUpRight size={16} />
               </Link>
-            ))}
+            </Button>
           </nav>
         )}
       </header>
@@ -201,19 +214,36 @@ export function SiteFooter() {
               <Link to="/medical-disclaimer">Medical Disclaimer</Link>
             </div>
           </div>
-          <p className="footer-disclaimer">{disclaimer}</p>
+          <p className="footer-disclaimer">
+            Designed and Managed by{" "}
+            <a
+              href="https://www.gandhimediasolutions.com/"
+              target="_blank"
+              rel="noreferrer"
+              className="font-semibold text-sky-400 underline underline-offset-4 hover:text-sky-300 transition-colors"
+            >
+              Gandhi Media Solutions
+            </a>
+          </p>
         </div>
       </footer>
-      <Button variant="help" size="icon" asChild className="whatsapp-float">
-        <a
-          href="https://wa.me/919825634567"
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Contact Khwaish on WhatsApp"
-        >
-          <WhatsAppIcon size={24} />
-        </a>
-      </Button>
+      <div className="floating-actions">
+        <Button variant="help" size="icon" asChild className="call-float">
+          <a href="tel:+919825634567" aria-label="Call Khwaish Foundation">
+            <Phone size={23} />
+          </a>
+        </Button>
+        <Button variant="help" size="icon" asChild className="whatsapp-float">
+          <a
+            href="https://wa.me/919825634567"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Contact Khwaish on WhatsApp"
+          >
+            <WhatsAppIcon size={24} />
+          </a>
+        </Button>
+      </div>
     </>
   );
 }

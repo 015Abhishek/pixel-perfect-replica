@@ -26,7 +26,7 @@ import {
   Instagram,
   Youtube,
   ImageIcon,
-  Check,
+  CircleDot,
   LoaderCircle,
   Utensils,
   Trees,
@@ -206,19 +206,19 @@ export function AboutSection({ full = false }: { full?: boolean }) {
           </p>
           <div className="check-list">
             <span>
-              <Check />
+              <CircleDot />
               Based in Ahmedabad
             </span>
             <span>
-              <Check />
+              <CircleDot />
               Personalized guidance
             </span>
             <span>
-              <Check />
+              <CircleDot />
               Male patients only
             </span>
             <span>
-              <Check />
+              <CircleDot />
               Three-language support
             </span>
           </div>
@@ -287,7 +287,7 @@ export function DoctorSection() {
               <div className="doctor-specialties-grid">
                 {doctorProfile.specialties.map((s) => (
                   <div key={s} className="doctor-specialty-item">
-                    <CheckCircle2 size={16} className="highlight-chip-icon" />
+                    <CircleDot size={16} className="highlight-chip-icon" />
                     <span>{s}</span>
                   </div>
                 ))}
@@ -341,11 +341,12 @@ export function ServicesSection({ showHeader = true }: { showHeader?: boolean } 
                   aria-label={`Explore ${s.title}`}
                 >
                   <img src={s.image} alt={s.title} loading="lazy" />
+                  <div className="service-card-overlay" />
                 </Link>
+                <div className="card-icon">
+                  <Icon />
+                </div>
                 <div className="service-card-content">
-                  <div className="card-icon">
-                    <Icon />
-                  </div>
                   <h3>
                     <Link
                       to="/services/$serviceSlug"
@@ -454,7 +455,7 @@ export function TreatmentProgramsGridSection() {
                 <ul className="treatment-protocol-list">
                   {prog.protocols.map((protocol) => (
                     <li key={protocol}>
-                      <Check size={14} className="treatment-check-icon" />
+                      <CircleDot size={14} className="treatment-check-icon" />
                       <span>{protocol}</span>
                     </li>
                   ))}
@@ -500,7 +501,7 @@ export function TreatmentProcessSection() {
               <ul className="treatment-phase-features">
                 {phase.features.map((feat) => (
                   <li key={feat}>
-                    <CheckCircle2 size={14} className="highlight-chip-icon" />
+                    <CircleDot size={14} className="highlight-chip-icon" />
                     <span>{feat}</span>
                   </li>
                 ))}
@@ -584,7 +585,7 @@ export function MaleOnlyAdvantageSection() {
           {advantages.map((adv) => (
             <div key={adv.title} className="male-advantage-item">
               <div className="male-advantage-check">
-                <CheckCircle2 size={18} />
+                <CircleDot size={18} />
               </div>
               <div>
                 <h4>{adv.title}</h4>
@@ -647,9 +648,9 @@ export function TreatmentsSection() {
                 <div className="treatment-illustration">
                   <img src={t.image} alt={t.title} className="treatment-bg-img" loading="lazy" />
                   <div className="treatment-illustration-overlay" />
-                  <div className="treatment-icon-badge">
-                    <Icon />
-                  </div>
+                </div>
+                <div className="treatment-icon-badge">
+                  <Icon />
                 </div>
                 <div className="treatment-body">
                   <small>{t.tag}</small>
@@ -759,7 +760,7 @@ export function FacilitiesOverviewSection() {
           <div className="facilities-highlights-row">
             {centerOverview.highlights.map((h) => (
               <div key={h} className="facility-overview-highlight-chip">
-                <CheckCircle2 size={16} className="highlight-chip-icon" />
+                <CircleDot size={16} className="highlight-chip-icon" />
                 <span>{h}</span>
               </div>
             ))}
@@ -803,7 +804,7 @@ export function FacilityAmenitiesSection() {
                 <ul className="amenity-list">
                   {feat.items.map((item) => (
                     <li key={item}>
-                      <Check size={16} className="amenity-check-icon" />
+                      <CircleDot size={16} className="amenity-check-icon" />
                       <span>{item}</span>
                     </li>
                   ))}
